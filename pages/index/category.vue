@@ -1543,9 +1543,9 @@
   function initMenuIndex() {
     const appStore = sheep.$store('app');
     const tabbarParams = appStore.paramsForTabbar || {};
-    const tabbarId = tabbarParams.id;
     appStore.clearParamsForTabbar();
-    const id = state.pendingCategoryId || (tabbarId ? Number(tabbarId) : null);
+    // tabbar 页无法通过 url 传参，参数经全局 paramsForTabbar 透传（键名可能是 categoryId/cid/id 等）
+    const id = state.pendingCategoryId || pickRouteCategoryId(tabbarParams);
     state.pendingCategoryId = null;
 
     if (id) {
