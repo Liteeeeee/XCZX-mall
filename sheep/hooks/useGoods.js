@@ -516,16 +516,11 @@ export function getRewardActivityRuleGroupDescriptions(activity) {
     if (rule.limit) {
       result[0].values.push(`${conditionTypeStr} 减 ${fen2yuanSimple(rule.discountPrice)} 元`);
     }
-    // 赠品
-    if (rule.point || (rule.giveCouponTemplateCounts && rule.giveCouponTemplateCounts.length > 0)) {
-      let tips = [];
-      if (rule.point) {
-        tips.push(`送 ${rule.point} 积分`);
-      }
-      if (rule.giveCouponTemplateCounts && rule.giveCouponTemplateCounts.length > 0) {
-        tips.push(`送 ${rule.giveCouponTemplateCounts.length} 张优惠券`);
-      }
-      result[1].values.push(`${conditionTypeStr} ${tips.join('、')}`);
+    // 赠品（积分暂时隐藏）
+    if (rule.giveCouponTemplateCounts && rule.giveCouponTemplateCounts.length > 0) {
+      result[1].values.push(
+        `${conditionTypeStr} 送 ${rule.giveCouponTemplateCounts.length} 张优惠券`,
+      );
     }
     // 包邮
     if (rule.freeDelivery) {
@@ -554,10 +549,7 @@ export function getRewardActivityRuleItemDescriptions(activity) {
     if (rule.limit) {
       result.push(`${conditionTypeStr}减${fen2yuanSimple(rule.discountPrice)}元`);
     }
-    // 赠品
-    if (rule.point) {
-      result.push(`${conditionTypeStr}送${rule.point}积分`);
-    }
+    // 赠品（积分暂时隐藏）
     if (rule.giveCouponTemplateCounts && rule.giveCouponTemplateCounts.length > 0) {
       result.push(`${conditionTypeStr}送${rule.giveCouponTemplateCounts.length}张优惠券`);
     }

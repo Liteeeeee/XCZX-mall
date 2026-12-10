@@ -82,7 +82,7 @@
   const emptyIcon = sheep.$url.cdn('/mp/static/智能客户管家/empty.webp');
 
   const state = reactive({
-    title: '粉丝客户',
+    title: '客户数据',
     goodFan: false,
     loading: false,
     loadStatus: '',
@@ -190,7 +190,7 @@
   }
 
   onLoad((options) => {
-    state.title = options?.title || '粉丝客户';
+    state.title = options?.title || '客户数据';
     state.goodFan = String(options?.goodFan) === 'true';
     resetPagination();
     loadList();

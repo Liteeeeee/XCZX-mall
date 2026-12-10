@@ -511,12 +511,12 @@
 				{
 					"path": "fans-list",
 					"style": {
-						"navigationBarTitleText": "粉丝客户"
+						"navigationBarTitleText": "客户数据"
 					},
 					"meta": {
 						"auth": true,
 						"sync": true,
-						"title": "粉丝客户",
+						"title": "客户数据",
 						"group": "分销中心"
 					}
 				},
@@ -1069,7 +1069,7 @@
 				"pagePath": "pages/index/index"
 			},
 			{
-				"pagePath": "pages/index/member"
+				"pagePath": "pages/index/category"
             },
 			{
 				"pagePath": "pages/index/cart"

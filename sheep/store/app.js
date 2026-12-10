@@ -44,8 +44,8 @@ const app = defineStore({
               activeIconUrl: '/static/tabbar/home_active.webp',
             },
             {
-              text: '会员',
-              url: '/pages/index/member',
+              text: '商城',
+              url: '/pages/index/category',
               iconUrl: '/static/tabbar/member.webp',
               activeIconUrl: '/static/tabbar/member_active.webp',
             },
@@ -238,8 +238,8 @@ const adaptTemplate = async (appTemplate, templateId) => {
           activeIconUrl: '/static/tabbar/home_active.webp',
         },
         {
-          text: '会员',
-          url: '/pages/index/member',
+          text: '商城',
+          url: '/pages/index/category',
           iconUrl: '/static/tabbar/member.webp',
           activeIconUrl: '/static/tabbar/member_active.webp',
         },
@@ -283,10 +283,10 @@ const adaptTemplate = async (appTemplate, templateId) => {
   const tabBar = diyTemplate?.property?.tabBar;
   if (tabBar && tabBar.items && tabBar.items.length > 0) {
     appTemplate.basic.tabbar = tabBar;
-    // 强制修改第二个 tabbar 项为会员中心
+    // 强制修改第二个 tabbar 项为商城
     if (appTemplate.basic.tabbar.items && appTemplate.basic.tabbar.items.length >= 2) {
-      appTemplate.basic.tabbar.items[1].text = '会员';
-      appTemplate.basic.tabbar.items[1].url = '/pages/index/member';
+      appTemplate.basic.tabbar.items[1].text = '商城';
+      appTemplate.basic.tabbar.items[1].url = '/pages/index/category';
     }
   } else {
     // 如果装修模板中没有配置 Tabbar，使用默认数据
@@ -299,8 +299,8 @@ const adaptTemplate = async (appTemplate, templateId) => {
           activeIconUrl: '/static/tabbar/home_active.webp',
         },
         {
-          text: '会员',
-          url: '/pages/index/member',
+          text: '商城',
+          url: '/pages/index/category',
           iconUrl: '/static/tabbar/member.webp',
           activeIconUrl: '/static/tabbar/member_active.webp',
         },
@@ -356,7 +356,8 @@ const adaptTemplate = async (appTemplate, templateId) => {
           levelName: '',
           stats: [
             { label: '余额', value: '0.00' },
-            { label: '积分', value: '0' },
+            // 积分暂时隐藏
+            // { label: '积分', value: '0' },
             { label: '优惠券', value: '0' },
           ],
           style: {

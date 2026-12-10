@@ -37,20 +37,12 @@
             <view class="banner-left ss-flex-col ss-row-between">
               <view class="ss-flex ss-col-bottom">
                 <view class="price-unit">￥</view>
-                <view class="price-value count-font">{{
-                  fen2yuan((displaySku.price || state.goodsInfo.price) * vipDiscount)
-                }}</view>
-                <image
-                  class="vip-price-icon"
-                  :src="sheep.$url.cdn('/mp/static/vipPrice.png')"
-                  mode="aspectFit"
-                />
-                <!-- 会员价标签 -->
+                <view class="price-value count-font">{{ originPriceText }}</view>
               </view>
               <view class="sales-row ss-flex ss-col-center">
-                <text class="origin-price-text">原价￥{{ originPriceText }}</text>
+                <!-- <text class="origin-price-text">折扣价￥{{ discountPriceText }}</text> -->
                 <view class="sales-text">
-                  ｜ {{ formatSales('exact', state.goodsInfo.salesCount) }}
+                   {{ formatSales('exact', state.goodsInfo.salesCount) }}
                 </view>
               </view>
             </view>
@@ -115,14 +107,14 @@
 
         <!-- 功能卡片 -->
         <view class="detail-card ss-flex-col">
-          <!-- 积分 -->
-          <view class="info-cell ss-flex ss-col-center ss-p-20">
+          <!-- 积分暂时隐藏 -->
+          <!-- <view class="info-cell ss-flex ss-col-center ss-p-20">
             <view class="label">积分</view>
             <view class="value ss-flex-1 ss-flex ss-col-center">
               <text class="tag ss-m-r-10">赠送积分</text>
               <text>购买商品额外赠送积分</text>
             </view>
-          </view>
+          </view> -->
           <!-- 服务 -->
           <view class="info-cell ss-flex ss-col-center ss-p-20" @tap.stop="openServiceModal">
             <view class="label">服务</view>
@@ -391,6 +383,16 @@
     const n = Number(raw);
     if (!Number.isFinite(n)) return '';
     const text = fen2yuan(n);
+    const s = String(text);
+    return s.replace(/\.0+$/, '').replace(/(\.\d*[1-9])0+$/, '$1');
+  });
+
+  // 折扣价（会员折扣后的价格）
+  const discountPriceText = computed(() => {
+    const raw = displaySku.value?.price ?? state.goodsInfo?.price ?? state.goodsInfo?.marketPrice;
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return '';
+    const text = fen2yuan(n * Number(vipDiscount.value || 1));
     const s = String(text);
     return s.replace(/\.0+$/, '').replace(/(\.\d*[1-9])0+$/, '$1');
   });
@@ -756,11 +758,6 @@
         font-size: 56rpx;
         font-weight: bold;
         font-family: OPPOSANS;
-      }
-
-      .vip-price-icon {
-        width: 56rpx;
-        height: 62rpx;
       }
 
       .group_51 {

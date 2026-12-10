@@ -70,10 +70,11 @@
       <view class="bg-white ss-m-t-16 ss-p-t-30 ss-p-b-60 ss-p-x-40">
         <view class="activity-title ss-m-b-30">签到说明</view>
         <view class="activity-des">1.已累计签到{{ state.signInfo.totalDay }}天</view>
-        <view class="activity-des">
+        <!-- 积分暂时隐藏 -->
+        <!-- <view class="activity-des">
           2.据说连续签到第 {{ state.maxDay }} 天可获得超额积分，要坚持签到哦~~
         </view>
-        <view class="activity-des"> 3.积分可以在购物时抵现金结算的哦 ~~</view>
+        <view class="activity-des"> 3.积分可以在购物时抵现金结算的哦 ~~</view> -->
       </view>
     </view>
 
@@ -83,7 +84,7 @@
         <view class="ss-m-t-56 ss-flex-col ss-col-center">
           <text class="cicon-check-round"></text>
           <view class="score-title">
-            <text v-if="state.signResult.point">{{ state.signResult.point }} 积分 </text>
+            <!-- 积分暂时隐藏 --><!-- <text v-if="state.signResult.point">{{ state.signResult.point }} 积分 </text> -->
             <text v-if="state.signResult.experience"> {{ state.signResult.experience }} 经验</text>
           </view>
           <view class="model-title ss-flex ss-col-center ss-m-t-22 ss-m-b-30">

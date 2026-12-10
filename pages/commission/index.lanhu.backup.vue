@@ -187,10 +187,10 @@
         <scroll-view class="statement-content" scroll-y>
           <view class="statement-text">
             <view class="statement-subtitle">收益说明</view>
-            (1)您的粉丝下单付款并完成收货后，您将获得佣金收益;<br />
+            (1)您的客户下单付款并完成收货后，您将获得佣金收益;<br />
             (2)当出现取消订单、退货退款、或者因订单异常等情况时，将相应扣除收益，实际根据系统结算为准。<br />
             <view class="statement-subtitle">名词解析</view>
-            1.累计推广收益:自您成为平台合伙人之日起至今已经结算的收益合计;<br />
+            1.累计推广收益:自您成为商家之日起至今已经结算的收益合计;<br />
             2.今日付款订单:今天确认付款的订单;<br />
             3.今日预估订单收益:今日所有已付款订单的预估收益;<br />
             4.今日推广商品:今日推广商品次数;<br />

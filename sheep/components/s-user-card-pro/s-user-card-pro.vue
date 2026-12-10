@@ -202,11 +202,12 @@
         value: isLogin.value ? fen2yuan(userWallet.value.balance) : '0.00',
         type: 'balance',
       },
-      {
-        label: '积分',
-        value: isLogin.value ? userInfo.value.point : '0',
-        type: 'point',
-      },
+      // 积分暂时隐藏
+      // {
+      //   label: '积分',
+      //   value: isLogin.value ? userInfo.value.point : '0',
+      //   type: 'point',
+      // },
       {
         label: '优惠券',
         value: isLogin.value ? numData.value.unusedCouponCount : '0',

@@ -148,10 +148,11 @@ http.interceptors.response.use(
       if (response.data.code === 401) {
         return refreshToken(response.config);
       }
-      // 特殊：处理推广员绑定接口返回的 msg，通过 toast 提示用户
+      // 特殊：处理推广员绑定接口返回的 msg，通过 toast 提示用户（调用方可通过 showError 关闭）
       if (
-        (response.data.code + '').includes('1011007') ||
-        (response.data.code + '').includes('1011011005')
+        response.config.custom.showError &&
+        ((response.data.code + '').includes('1011007') ||
+          (response.data.code + '').includes('1011011005'))
       ) {
         uni.showToast({
           title: response.data.msg || '推广员绑定失败',

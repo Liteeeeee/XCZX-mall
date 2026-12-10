@@ -8,6 +8,10 @@ const BrokerageApi = {
       url: '/trade/promoter/bind',
       method: 'POST',
       data,
+      // 绑定结果（含“已绑定推广员”等后端提示）静默处理，不弹 toast
+      custom: {
+        showError: false,
+      },
     });
   },
   // 绑定推广员 (基于 shareId 调用的普通分销用户绑定接口)
@@ -16,6 +20,10 @@ const BrokerageApi = {
       url: '/trade/brokerage-user/bind',
       method: 'PUT',
       data,
+      // 绑定结果静默处理，不弹 toast
+      custom: {
+        showError: false,
+      },
     });
   },
   // 获得个人分销信息
@@ -53,7 +61,7 @@ const BrokerageApi = {
       method: 'GET',
     });
   },
-  // 获得分销订单分页（分销员查看自己粉丝下的分销订单）
+  // 获得分销订单分页（分销员查看自己客户下的分销订单）
   getBrokerageRecordOrderPage: (params) => {
     if (params.status === undefined) {
       delete params.status;
@@ -143,7 +151,7 @@ const BrokerageApi = {
       params,
     });
   },
-  // 获取我的客户档案分页（分销员查看自己的粉丝客户列表）
+  // 获取我的客户档案分页（分销员查看自己的客户数据列表）
   getBrokerageCustomerPage: (params, custom = {}) => {
     return request({
       url: '/member/brokerage-customer/page',
@@ -174,7 +182,7 @@ const BrokerageApi = {
       },
     });
   },
-  // 获取我的三日内生日粉丝分页
+  // 获取我的三日内生日客户分页
   getBrokerageCustomerBirthdayPage: (params, custom = {}) => {
     return request({
       url: '/member/brokerage-customer/birthday-page',
@@ -209,7 +217,7 @@ const BrokerageApi = {
       custom,
     });
   },
-  // 获得粉丝分页
+  // 获得客户分页
   getBrokerageUserFansPage: (params, custom = {}) => {
     return request({
       url: '/trade/brokerage-user/fans-page',

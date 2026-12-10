@@ -246,10 +246,11 @@
                   <text class="item-label">活动优惠</text>
                   <text class="item-value">-￥{{ fen2yuan(detailDiscountPriceFen) }}</text>
                 </view>
-                <view class="detail-item ss-flex ss-row-between" v-if="detailPointPriceFen > 0">
+                <!-- 积分暂时隐藏 -->
+                <!-- <view class="detail-item ss-flex ss-row-between" v-if="detailPointPriceFen > 0">
                   <text class="item-label">积分抵扣</text>
                   <text class="item-value">-￥{{ fen2yuan(detailPointPriceFen) }}</text>
-                </view>
+                </view> -->
                 <view class="detail-item ss-flex ss-row-between" v-if="detailDeliveryPriceFen > 0">
                   <text class="item-label">运费</text>
                   <text class="item-value">￥{{ fen2yuan(detailDeliveryPriceFen) }}</text>

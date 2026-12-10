@@ -330,7 +330,8 @@
       rights: [
         { icon: memberData.rights_4, title: '专属折扣', desc: '最高9.5折' },
         { icon: memberData.rights_1, title: '包邮', desc: '免费送到家' },
-        { icon: memberData.rights_2, title: '消费积分', desc: '1.2倍返还' },
+        // 积分暂时隐藏
+        // { icon: memberData.rights_2, title: '消费积分', desc: '1.2倍返还' },
         { icon: memberData.rights_3, title: '免费退换', desc: '免费退换货' },
       ],
     },
@@ -350,7 +351,8 @@
       rights: [
         { icon: memberData.rights_4, title: '专属折扣', desc: '最高9折' },
         { icon: memberData.rights_1, title: '包邮', desc: '免费送到家' },
-        { icon: memberData.rights_2, title: '消费积分', desc: '1.5倍返还' },
+        // 积分暂时隐藏
+        // { icon: memberData.rights_2, title: '消费积分', desc: '1.5倍返还' },
         { icon: memberData.rights_3, title: '免费退换', desc: '免费退换货' },
       ],
     },
@@ -370,7 +372,8 @@
       rights: [
         { icon: memberData.rights_4, title: '专属折扣', desc: '最高9折' },
         { icon: memberData.rights_1, title: '包邮', desc: '免费送到家' },
-        { icon: memberData.rights_2, title: '消费积分', desc: '1.5倍返还' },
+        // 积分暂时隐藏
+        // { icon: memberData.rights_2, title: '消费积分', desc: '1.5倍返还' },
         { icon: memberData.rights_5, title: '免费退换', desc: '免费退换货' },
         { icon: memberData.rights_6, title: '专属客服', desc: '1对1' },
         { icon: memberData.rights_7, title: '优先购物', desc: '新品优先选' },
@@ -637,7 +640,7 @@
 
     {
       title: '会员专享折扣特权',
-      desc: ['积分特权', '会员价专享'],
+      desc: ['会员价专享'],
       backgroundImage:
         'https://xiancao.oss-cn-beijing.aliyuncs.com/mp/static/vipNeo/zhuanxiangzhekou.png',
     },

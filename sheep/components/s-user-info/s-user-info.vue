@@ -77,7 +77,9 @@
   });
 
   const filteredItems = computed(() => {
-    const items = Array.isArray(props.data.items) ? props.data.items : [];
+    let items = Array.isArray(props.data.items) ? props.data.items : [];
+    // 积分入口暂时隐藏
+    items = items.filter((it) => it?.name !== '积分商城');
     if (items.some((it) => it?.name === SERVICE_HOTLINE_NAME)) return items;
     return items.concat([{ name: SERVICE_HOTLINE_NAME }]);
   });
@@ -87,8 +89,8 @@
       退款售后: '/mp/static/myPageIcon/退款售后@2x.png',
       地址管理: '/mp/static/myPageIcon/地址管理@2x.png',
       在线客服: '/mp/static/myPageIcon/客服@2x.png',
-      平台合伙人: '/mp/static/myPageIcon/平台合伙人@2x.png',
-      申请合伙人: '/mp/static/myPageIcon/平台合伙人@2x.png',
+      商家: '/mp/static/myPageIcon/商家@2x.png',
+      申请合伙人: '/mp/static/myPageIcon/商家@2x.png',
       我的设置: '/mp/static/myPageIcon/我的设置@2x.png',
       积分商城: '/mp/static/积分商城@2x.png',
     };
@@ -121,7 +123,7 @@
       sheep.$router.go('/pages/order/aftersale/list');
       return;
     }
-    if (item.name === '平台合伙人') {
+    if (item.name === '商家') {
       sheep.$router.go('/pages/commission/apply');
       return;
     }

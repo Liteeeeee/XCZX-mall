@@ -300,11 +300,10 @@ const bindBrokerageUser = async () => {
 
     const userInfo = userStore.userInfo || {};
     const currentUserId = Number(userInfo.id || 0);
-    let res;
 
     // 存在 promotionId，走 admin-api 推广人员绑定接口
     if (promotionId) {
-      res = await BrokerageApi.bindBrokerageUser({
+      await BrokerageApi.bindBrokerageUser({
         promoterId: promotionId,
         userId: userInfo.id,
         mobile: userInfo.mobile || '',
@@ -313,19 +312,13 @@ const bindBrokerageUser = async () => {
         remark: '通过推广链接/二维码绑定',
       });
       uni.removeStorageSync('promotionId');
-      if (res.code === 0) {
-        uni.showToast({ title: res.msg || '推广员绑定成功', icon: 'success' });
-      }
     }
     // 存在 shareId，走 app-api 分销用户绑定接口；自己分享给自己则跳过绑定
     else if (shareId && shareId !== currentUserId) {
-      res = await BrokerageApi.bindBrokerageUserByShareId({
+      await BrokerageApi.bindBrokerageUserByShareId({
         bindUserId: shareId,
       });
       uni.removeStorageSync('shareId');
-      if (res.code === 0) {
-        uni.showToast({ title: res.msg || '分销绑定成功', icon: 'success' });
-      }
     } else if (shareId && shareId === currentUserId) {
       uni.removeStorageSync('shareId');
     }

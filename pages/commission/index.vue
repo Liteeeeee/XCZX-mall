@@ -54,12 +54,12 @@
             open-type="share"
             @tap="onInviteMemberShare"
           >
-            <text class="text_4">邀请粉丝</text>
+            <text class="text_4">邀请客户</text>
           </button>
           <!-- #endif -->
           <!-- #ifndef MP-WEIXIN -->
           <view class="text-wrapper_1 flex-col" @tap="onInviteMember">
-            <text class="text_4">邀请粉丝</text>
+            <text class="text_4">邀请客户</text>
           </view>
           <!-- #endif -->
         </view>
@@ -91,7 +91,7 @@
                   >+{{ todayFirstFansCount }}</text
                 >
               </view>
-              <text class="text_12">粉丝</text>
+              <text class="text_12">客户</text>
             </view>
             <view class="stat-col flex-col" @tap="sheep.$router.go('/pages/commission/order')">
               <view class="stat-value-row flex-row align-center justify-center">

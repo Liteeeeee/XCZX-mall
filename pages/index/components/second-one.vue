@@ -62,17 +62,10 @@
               <view class="price-sold flex-col">
                 <view class="text-wrapper_8">
                   <text class="text_28">¥</text>
-                  <text class="text_29">{{ priceText(item) }}</text>
-                  <image
-                    class="vip-price-icon"
-                    :src="sheep.$url.cdn('/mp/static/vipPrice.png')"
-                    mode="aspectFit"
-                  />
+                  <text class="text_29">{{ originPriceText(item) }}</text>
                 </view>
                 <view class="sold-row ss-flex">
-                  <text class="origin-price" v-if="originPriceText(item)"
-                    >¥{{ originPriceText(item) }}</text
-                  >
+                  <!-- <text class="origin-price" v-if="priceText(item)">¥{{ priceText(item) }}</text> -->
                   <text class="text_30" v-if="soldText(item)">{{ soldText(item) }}</text>
                 </view>
               </view>
@@ -133,17 +126,10 @@
           <view class="price-sold flex-col">
             <view class="text-wrapper_8">
               <text class="text_28">¥</text>
-              <text class="text_29">{{ priceText(item) }}</text>
-              <image
-                class="vip-price-icon"
-                :src="sheep.$url.cdn('/mp/static/vipPrice.png')"
-                mode="aspectFit"
-              />
+              <text class="text_29">{{ originPriceText(item) }}</text>
             </view>
             <view class="sold-row ss-flex">
-              <text class="origin-price" v-if="originPriceText(item)"
-                >¥{{ originPriceText(item) }}</text
-              >
+              <text class="origin-price" v-if="priceText(item)">¥{{ priceText(item) }}</text>
               <text class="text_30" v-if="soldText(item)">{{ soldText(item) }}</text>
             </view>
           </view>
@@ -702,12 +688,6 @@
     min-width: 0;
   }
 
-  .vip-price-icon {
-    width: 46rpx;
-    height: 22rpx;
-    margin-left: 0rpx;
-  }
-
   .text_28 {
     overflow-wrap: break-word;
     color: rgba(245, 63, 63, 1);
@@ -744,8 +724,6 @@
     text-align: left;
     white-space: nowrap;
     line-height: 22rpx;
-    text-decoration: line-through;
-    text-decoration-color: rgba(157, 156, 150, 1);
     margin-right: 10rpx;
   }
 

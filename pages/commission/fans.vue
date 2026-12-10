@@ -44,7 +44,7 @@
               <view class="stat-icon">
                 <image class="stat-image" :src="countIcon" mode="aspectFit" />
               </view>
-              <text class="stat-label">粉丝总数</text>
+              <text class="stat-label">客户总数</text>
             </view>
             <text class="stat-value count-font">{{ totalFans }}</text>
           </view>
@@ -92,7 +92,7 @@
         <view class="customer-section">
           <view class="section-head">
             <view class="section-title-wrap">
-              <text class="section-title">优质粉丝客户</text>
+              <text class="section-title">优质客户数据</text>
               <text class="section-count">（{{ goodFans.total }}）</text>
             </view>
             <view class="section-more" @tap="goFanList(true)">
@@ -120,7 +120,7 @@
         <view class="customer-section">
           <view class="section-head">
             <view class="section-title-wrap">
-              <text class="section-title">普通粉丝客户</text>
+              <text class="section-title">普通客户数据</text>
               <text class="section-count">（{{ normalFans.total }}）</text>
             </view>
             <view class="section-more" @tap="goFanList(false)">
@@ -301,7 +301,7 @@
   function goFanList(goodFan) {
     sheep.$router.go('/pages/commission/fans-list', {
       goodFan,
-      title: goodFan ? '优质粉丝客户' : '普通粉丝客户',
+      title: goodFan ? '优质客户数据' : '普通客户数据',
     });
   }
 

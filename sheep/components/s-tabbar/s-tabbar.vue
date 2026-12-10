@@ -50,7 +50,6 @@
     if (tabbarData && tabbarData.items && tabbarData.items.length > 0) {
       return tabbarData;
     }
-
     console.log('[s-tabbar] items is empty, using hardcoded fallback');
     // 返回一个默认值作为最后一道防线
     return {
@@ -62,8 +61,8 @@
           activeIconUrl: '/static/tabbar/home_active.webp',
         },
         {
-          text: '会员',
-          url: '/pages/index/member',
+          text: '商城',
+          url: '/pages/index/category',
           iconUrl: '/static/tabbar/member.webp',
           activeIconUrl: '/static/tabbar/member_active.webp',
         },

@@ -82,15 +82,15 @@
                 mode="aspectFit"
               />
             </view>
-            <view class="partner-title">平台合伙人</view>
+            <view class="partner-title">商家</view>
           </view>
           <!-- #ifdef APP-PLUS || MP-WEIXIN -->
-          <view class="partner-service-item" @tap.stop="onRingTap">
+          <!-- <view class="partner-service-item" @tap.stop="onRingTap">
             <view class="partner-icon-box ss-flex ss-row-center ss-col-center">
               <text class="partner-icon-name _icon-scan"></text>
             </view>
             <view class="partner-title">智能戒指</view>
-          </view>
+          </view> -->
           <!-- #endif -->
         </view>
       </view>
@@ -136,19 +136,25 @@
 
   // 订单和信息组件 (下半部分包裹内容)
   const orderCardList = computed(() => renderList.value.filter((item) => item.id === 'UserOrder'));
+  // 我的服务内的固定入口：会员
+  const MEMBER_ENTRY = {
+    name: '会员',
+    url: '/pages/index/member',
+    icon: '/static/tabbar/member.webp',
+  };
   const userInfoList = computed(() => {
     const list = renderList.value.filter((item) => item.id === 'UserInfo');
     return list.map((item) => {
       const prop = item?.property || {};
       if (prop?.title !== '我的服务') return item;
-      const items = Array.isArray(prop.items)
-        ? prop.items.filter((v) => v?.name !== '平台合伙人')
-        : [];
+      const items = Array.isArray(prop.items) ? prop.items : [];
+      // 商家已在外部单独渲染，会员入口由本页固定置顶
+      const rest = items.filter((v) => v?.name !== '商家' && v?.name !== '会员');
       return {
         ...item,
         property: {
           ...prop,
-          items,
+          items: [MEMBER_ENTRY, ...rest],
         },
       };
     });

@@ -18,13 +18,13 @@
         <view
           class="home-sticky-top"
           :style="{ backgroundImage: `url(${stickyLongBgUrl})` }"
-          @tap="onTapHomeMember"
         >
+        <!-- @tap="onTapHomeMember" -->
           <view class="home-sticky-top-left">
             <image class="home-sticky-top-left-icon" :src="stickyMemberIconUrl" mode="aspectFit" />
-            <text class="home-sticky-top-left-text">成为仙草会员，尊享会员权益</text>
+            <text class="home-sticky-top-left-text">仙草甄选，为您提供尊享服务</text>
           </view>
-          <image class="home-sticky-top-right-icon" :src="stickyGroupIconUrl" mode="aspectFit" />
+          <!-- <image class="home-sticky-top-right-icon" :src="stickyGroupIconUrl" mode="aspectFit" /> -->
         </view>
         <view class="home-sticky-bottom">
           <view
@@ -55,7 +55,7 @@
           </view>
         </view>
       </view>
-      <view
+      <!-- <view
         class="home-draggable-icon"
         :class="{ 'is-dragging': homeIconDrag.dragging }"
         :style="homeIconWrapperStyle"
@@ -74,7 +74,7 @@
           />
           <text class="home-draggable-icon__text">进入商城</text>
         </view>
-      </view>
+      </view> -->
     </s-layout>
   </view>
 </template>

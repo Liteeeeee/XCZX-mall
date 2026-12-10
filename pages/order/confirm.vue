@@ -60,6 +60,7 @@
             />
           </view>
         </view> -->
+        <view class="ship-tip">预计 48 小时内发货</view>
       </view>
 
       <view class="card price-card">
@@ -86,7 +87,8 @@
               <text class="text_35">-￥{{ fen2yuan(state.orderInfo.price.vipPrice) }}</text>
             </view>
           </view>
-          <view
+          <!-- 积分暂时隐藏 -->
+          <!-- <view
             v-if="state.orderPayload.pointActivityId"
             class="order-item ss-flex ss-col-center ss-row-between"
           >
@@ -98,7 +100,7 @@
               />
               <text class="item-value ss-m-r-24">{{ state.orderInfo.usePoint }}</text>
             </view>
-          </view>
+          </view> -->
           <view class="order-item ss-flex ss-col-center ss-row-between">
             <view class="item-title">运费</view>
             <view class="ss-flex ss-col-center">
@@ -467,6 +469,12 @@
     padding: 34rpx 24rpx 34rpx 21rpx;
     box-sizing: border-box;
     margin-top: 24rpx;
+  }
+
+  .ship-tip {
+    margin-top: 24rpx;
+    font-size: 24rpx;
+    color: #9d9c96;
   }
 
   .remark-row {
