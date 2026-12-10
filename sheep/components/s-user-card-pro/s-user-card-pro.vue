@@ -155,6 +155,7 @@
   const numData = computed(() => sheep.$store('user').numData || { coupon: 0, point: 0 });
   const isLogin = computed(() => sheep.$store('user').isLogin);
   const showVipCard = computed(() => {
+    return false
     if (!isLogin.value) return false;
     const rawLevel = userInfo.value?.level;
     const level =

@@ -307,6 +307,7 @@
   import dayjs from 'dayjs';
   import { fen2yuan, formatOrderStatus, handleOrderButtons } from '@/sheep/hooks/useGoods';
   import OrderApi from '@/sheep/api/trade/order';
+  import TradeConfigApi from '@/sheep/api/trade/config';
   import DeliveryApi from '@/sheep/api/trade/delivery';
   import PayOrderApi from '@/sheep/api/pay/order';
   import CommentApi from '@/sheep/api/product/comment';
@@ -319,6 +320,7 @@
   const state = reactive({
     orderInfo: {},
     now: dayjs(), // 当前时间用于倒计时
+    deliveryTime: '', // 配送时效（来自交易配置）
   });
 
   function isOrderCommented(order) {
@@ -355,7 +357,7 @@
       return `请在`;
     }
     if (order.status === 10) {
-      return '商家未发货，请耐心等待~';
+      return state.deliveryTime ? `${state.deliveryTime}，请耐心等待~` : '商家未发货，请耐心等待~';
     }
     if (order.status === 20) {
       return '您的快递正在路上，请耐心等待~';
@@ -367,6 +369,14 @@
       return '订单已关闭';
     }
     return '';
+  }
+
+  // 获得交易配置（配送时效等）
+  async function getDeliveryConfig() {
+    const { code, data } = await TradeConfigApi.getTradeConfig();
+    if (code === 0) {
+      state.deliveryTime = data?.deliveryTime || '';
+    }
   }
 
   // 格式化支付倒计时
@@ -662,6 +672,8 @@
     // 完成 state.orderInfo.id 赋值后加载一次detail，但有几率与 onShow 重复可能导致 detail 会加载两次。
     skipNextOnShowRefresh.value = true;
     await getOrderDetail(state.orderInfo.id);
+    // 加载交易配置（配送时效）
+    getDeliveryConfig();
 
     // 开启定时器，每秒更新一次当前时间以刷新倒计时
     timer = setInterval(() => {
@@ -732,6 +744,7 @@
         line-height: 40rpx;
         display: flex;
         align-items: center;
+        min-width: 450rpx;
       }
       .pay-timer {
         color: #ff0000;

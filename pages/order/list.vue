@@ -95,6 +95,18 @@
             </template>
           </s-goods-item>
         </view>
+        <!-- 待发货：配送时效（交易配置 deliveryTime） -->
+        <view
+          v-if="order.status === 10 && state.deliveryTime"
+          class="delivery-bar ss-flex ss-col-center ss-m-t-20 ss-m-x-20"
+        >
+          <image
+            class="delivery-bar-icon ss-m-r-10"
+            :src="sheep.$url.static('/static/myPageIcon/物流.png')"
+            mode="aspectFit"
+          />
+          <text class="delivery-bar-text">{{ state.deliveryTime }}</text>
+        </view>
         <view class="pay-box ss-m-t-30 ss-flex ss-row-right ss-p-r-20">
           <view class="ss-flex ss-col-center">
             <view class="discounts-title pay-color">共{{ order.productCount }}件 支付总额 </view>
@@ -202,6 +214,7 @@
   import sheep from '@/sheep';
   import { concat, isEmpty } from 'lodash-es';
   import OrderApi from '@/sheep/api/trade/order';
+  import TradeConfigApi from '@/sheep/api/trade/config';
   import { resetPagination } from '@/sheep/helper/utils';
 
   // 数据
@@ -215,6 +228,7 @@
     },
     loadStatus: '',
     now: dayjs(), // 增加响应式当前时间
+    deliveryTime: '', // 配送时效（来自交易配置）
   });
 
   let timer = null;
@@ -469,6 +483,14 @@
     state.loadStatus = state.pagination.list.length < state.pagination.total ? 'more' : 'noMore';
   }
 
+  // 获得交易配置（配送时效等）
+  async function getDeliveryConfig() {
+    const { code, data } = await TradeConfigApi.getTradeConfig();
+    if (code === 0) {
+      state.deliveryTime = data?.deliveryTime || '';
+    }
+  }
+
   let isFirstLoad = true;
 
   onShow(async () => {
@@ -486,6 +508,9 @@
     // 初次加载时获取列表
     await getOrderList();
     isFirstLoad = false;
+
+    // 加载交易配置（配送时效）
+    getDeliveryConfig();
 
     // 开启定时器，每分钟更新一次当前时间以刷新倒计时
     timer = setInterval(() => {
@@ -600,6 +625,23 @@
   .order-list-card-box {
     border-radius: 10rpx;
     margin-top: 24rpx;
+
+    .delivery-bar {
+      background-color: #f5f5f5;
+      border-radius: 8rpx;
+      padding: 16rpx 20rpx;
+
+      .delivery-bar-icon {
+        width: 28rpx;
+        height: 28rpx;
+      }
+
+      .delivery-bar-text {
+        color: #8c8c8c;
+        font-size: 24rpx;
+        line-height: normal;
+      }
+    }
 
     .order-card-header {
       height: 88rpx;

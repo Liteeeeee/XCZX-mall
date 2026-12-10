@@ -88,7 +88,7 @@
       ]"
     >
       <!-- 会员卡片 -->
-      <view v-if="showVipCard" class="ss-m-20 ss-w-100">
+      <view v-if=false class="ss-m-20 ss-w-100">
         <s-cart-vip-card />
       </view>
 

@@ -56,7 +56,7 @@
         <!-- 价格+标题 -->
         <view class="title-card detail-card ss-p-y-30 ss-p-x-20">
           <view
-            v-if="!isVipOpened"
+            v-if="false"
             class="vip-card ss-flex ss-row-between ss-col-center ss-m-b-20 ss-p-x-20"
             :style="{
               backgroundImage: 'url(' + sheep.$url.static('/static/vipBg.png') + ')',
@@ -126,6 +126,11 @@
               <view class="service-item ss-flex ss-col-center">品控质量</view>
             </view>
             <text class="cicon-forward"></text>
+          </view>
+          <!-- 发货 -->
+          <view class="info-cell ss-flex ss-col-center ss-p-20" v-if="state.deliveryTime">
+            <view class="label">发货</view>
+            <view class="value ss-flex-1 ss-flex ss-col-center">{{ state.deliveryTime }}</view>
           </view>
         </view>
 
@@ -303,6 +308,7 @@
   }
 
   import OrderApi from '@/sheep/api/trade/order';
+  import TradeConfigApi from '@/sheep/api/trade/config';
   import { SharePageEnum } from '@/sheep/helper/const';
   import { showShareModal } from '@/sheep/hooks/useModal';
 
@@ -369,6 +375,7 @@
     showActivityModel: false, // 【满减送/限时折扣】是否展示 Activity 营销活动的弹窗
     rewardActivity: {}, // 【满减送】活动
     activityList: [], // 【秒杀/拼团/砍价】可参与的 Activity 营销活动的列表
+    deliveryTime: '', // 配送时效（来自交易配置）
     showBackTop: false,
   });
 
@@ -608,6 +615,14 @@
     }
   }
 
+  // 获得交易配置（配送时效等）
+  async function getDeliveryConfig() {
+    const { code, data } = await TradeConfigApi.getTradeConfig();
+    if (code === 0) {
+      state.deliveryTime = data?.deliveryTime || '';
+    }
+  }
+
   onLoad((options) => {
     // 非法参数
     if (!options.id) {
@@ -655,6 +670,9 @@
       }
       state.activityList = res.data;
     });
+
+    // 4. 加载交易配置（配送时效）
+    getDeliveryConfig();
   });
 </script>
 

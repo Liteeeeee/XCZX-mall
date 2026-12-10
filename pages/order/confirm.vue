@@ -33,7 +33,10 @@
     </view>
     <view class="header-placeholder" :style="{ paddingTop: sheep.$platform.navbar + 'px' }"></view>
 
-    <AddressSelection v-model="addressState" />
+    <AddressSelection
+      v-model="addressState"
+      :deliveryTime="state.deliveryTime ? state.deliveryTime + '，请耐心等待~' : ''"
+    />
 
     <view class="page-body">
       <view class="card goods-card">
@@ -60,7 +63,6 @@
             />
           </view>
         </view> -->
-        <view class="ship-tip" v-if="state.deliveryTime">{{ state.deliveryTime }}</view>
       </view>
 
       <view class="card price-card">
@@ -480,12 +482,6 @@
     padding: 34rpx 24rpx 34rpx 21rpx;
     box-sizing: border-box;
     margin-top: 24rpx;
-  }
-
-  .ship-tip {
-    margin-top: 24rpx;
-    font-size: 24rpx;
-    color: #9d9c96;
   }
 
   .remark-row {
