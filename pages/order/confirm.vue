@@ -60,7 +60,7 @@
             />
           </view>
         </view> -->
-        <view class="ship-tip">预计 48 小时内发货</view>
+        <view class="ship-tip" v-if="state.deliveryTime">{{ state.deliveryTime }}</view>
       </view>
 
       <view class="card price-card">
@@ -198,6 +198,7 @@
   import AddressSelection from '@/pages/order/addressSelection.vue';
   import sheep from '@/sheep';
   import OrderApi from '@/sheep/api/trade/order';
+  import TradeConfigApi from '@/sheep/api/trade/config';
   import { fen2yuan } from '@/sheep/hooks/useGoods';
 
   const state = reactive({
@@ -206,6 +207,7 @@
       items: [], // 商品项列表
       price: {}, // 价格信息
     },
+    deliveryTime: '', // 配送时效（来自交易配置）
     showCoupon: false, // 是否展示优惠劵
     couponInfo: [], // 优惠劵列表
     showDiscount: false, // 是否展示营销活动
@@ -244,6 +246,14 @@
     if (vipLevel.value === 1) return '会员专享 9.5 折优惠';
     return '会员专享折扣优惠';
   });
+
+  // 获得交易配置（配送时效等）
+  async function getDeliveryConfig() {
+    const { data, code } = await TradeConfigApi.getTradeConfig();
+    if (code === 0) {
+      state.deliveryTime = data?.deliveryTime || '';
+    }
+  }
 
   // 选择优惠券
   async function onSelectCoupon(couponId) {
@@ -328,6 +338,7 @@
       return;
     }
     state.orderPayload = JSON.parse(options.data);
+    getDeliveryConfig();
     await getOrderInfo();
   });
 
