@@ -56,7 +56,7 @@
         <!-- 价格+标题 -->
         <view class="title-card detail-card ss-p-y-30 ss-p-x-20">
           <view
-            v-if="false"
+            v-if="!isVipOpened"
             class="vip-card ss-flex ss-row-between ss-col-center ss-m-b-20 ss-p-x-20"
             :style="{
               backgroundImage: 'url(' + sheep.$url.static('/static/vipBg.png') + ')',

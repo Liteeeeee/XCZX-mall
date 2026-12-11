@@ -112,16 +112,20 @@
           <text class="balance-tip"
             >可提现余额{{ fen2yuan(state.brokerageInfo.brokeragePrice) }}元</text
           >
-          <view class="withdraw-fee-row flex-row align-center justify-between">
+          <!-- <view class="withdraw-fee-row flex-row align-center justify-between">
             <text class="withdraw-audit-tip-text withdraw-service-text">预计手续费</text>
             <text class="withdraw-fee-value">{{ withdrawFeeText }}</text>
           </view>
           <view class="withdraw-fee-row flex-row align-center justify-between">
             <text class="withdraw-audit-tip-text withdraw-service-text">预计到账金额</text>
             <text class="withdraw-fee-value withdraw-arrive">¥{{ withdrawArriveText }}</text>
-          </view>
+          </view> -->
           <view class="withdraw-audit-tip">
-            <text class="withdraw-audit-tip-text">{{ withdrawThresholdTip }}</text>
+            <text
+              class="withdraw-audit-tip-text"
+              :class="{ 'withdraw-threshold-warning': !withdrawThresholdState.reached }"
+              >{{ withdrawThresholdState.tip }}</text
+            >
             <text class="withdraw-audit-tip-text">{{ withdrawArrivalTip }}</text>
             <view class="withdraw-service-row flex-row align-center justify-between">
               <text class="withdraw-audit-tip-text withdraw-service-text"
@@ -172,7 +176,15 @@
               </view>
               <text class="agreement-link" @tap="state.showStatement = true">《提现相关声明》</text>
             </view>
-            <button class="ss-reset-button apply-btn" @tap="onConfirm">
+            <text v-if="withdrawBlockReason" class="withdraw-block-tip">{{
+              withdrawBlockReason
+            }}</text>
+            <button
+              class="ss-reset-button apply-btn"
+              :class="{ 'apply-btn-disabled': !canSubmitWithdraw }"
+              :disabled="!canSubmitWithdraw || state.submitting"
+              @tap="onConfirm"
+            >
               <text class="apply-btn-text">申请提现</text>
             </button>
           </view>
@@ -200,6 +212,13 @@
               3.今日预估订单收益:今日所有已付款订单的预估收益;<br />
               4.今日推广商品:今日推广商品次数;<br />
               <view class="statement-subtitle">提现说明</view>
+              <view
+                v-for="(line, idx) in withdrawStatementHighlights"
+                :key="'highlight-' + idx"
+                class="statement-highlight"
+              >
+                {{ line }};<br />
+              </view>
               <view v-for="(line, idx) in withdrawStatementLines" :key="idx">
                 {{ idx + 1 }}.{{ line }};<br />
               </view>
@@ -274,11 +293,46 @@
     return Number((n / 100).toFixed(2));
   };
 
+  // 提现门槛（元）：以后端配置为准，未配置或配置为 0 时视为无门槛
   const currentMinYuan = computed(() => {
     const cfgMin = withFen2Yuan(state.withdrawConfig?.withdrawMinPrice);
     const legacyMin = Number(state.minPrice || 0) || 0;
     if (cfgMin > 0) return cfgMin;
-    return legacyMin > 0 ? legacyMin : 200;
+    return legacyMin > 0 ? legacyMin : 0;
+  });
+
+  // 可提现余额（元）
+  const withdrawBalanceYuan = computed(() =>
+    Number(fen2yuan(state.brokerageInfo?.brokeragePrice || 0)),
+  );
+
+  // 提现门槛状态：是否已达标 + 展示文案
+  const withdrawThresholdState = computed(() => {
+    const minYuan = currentMinYuan.value;
+    const balance = withdrawBalanceYuan.value;
+    if (minYuan <= 0) {
+      return {
+        reached: true,
+        tip: `无提现门槛，当前可提现余额${balance.toFixed(2)}元可直接申请提现`,
+        rule: '不设置提现门槛，账户可提现余额可直接申请提现',
+        highlight: '本平台不设置提现门槛，账户可提现余额可直接申请提现',
+      };
+    }
+    const gap = Number((minYuan - balance).toFixed(2));
+    if (gap > 0) {
+      return {
+        reached: false,
+        tip: `当前可提现余额${balance.toFixed(2)}元，距提现门槛还差${gap}元`,
+        rule: `账户可提现金额满${minYuan}元后方可申请提现`,
+        highlight: `提现门槛：账户可提现金额满${minYuan}元后方可申请提现`,
+      };
+    }
+    return {
+      reached: true,
+      tip: `已达提现门槛，满${minYuan}元可申请提现`,
+      rule: `账户可提现金额满${minYuan}元后方可申请提现`,
+      highlight: `提现门槛：账户可提现金额满${minYuan}元后方可申请提现`,
+    };
   });
 
   const currentMaxYuan = computed(() => {
@@ -341,11 +395,9 @@
     const arrivalTime = state.withdrawArrivalTime || '审核通过后1-3个工作日到账';
 
     const list = [
+      { label: '到账说明', value: '提现申请提交后进入审核流程，非即时到账' },
       { label: '可提现额度', value: `${balanceYuan}元` },
-      {
-        label: '提现门槛',
-        value: `账户可提现金额满${minYuan}元后方可申请提现`,
-      },
+      { label: '提现门槛', value: withdrawThresholdState.value.rule },
       { label: '冻结收益', value: `${frozenYuan}元` },
       {
         label: '冻结期',
@@ -353,26 +405,25 @@
       },
       {
         label: '单笔额度',
-        value: `最低${minYuan}元${maxYuan > 0 ? `，最高${maxYuan}元` : ''}`,
+        value:
+          minYuan > 0
+            ? `最低${minYuan}元${maxYuan > 0 ? `，最高${maxYuan}元` : ''}`
+            : maxYuan > 0
+              ? `单笔最高${maxYuan}元`
+              : '不限制',
       },
     ];
-    if (rate > 0) {
-      list.push({ label: '提现手续费', value: `${rate}%，具体以实际结算为准` });
-    }
+    // if (rate > 0) {
+    //   list.push({ label: '提现手续费', value: `${rate}%，具体以实际结算为准` });
+    // }
     list.push(
       { label: '每日次数', value: daily > 0 ? `${daily}次` : '不限制' },
       { label: '提现时间', value: timeRange },
       { label: '审核时间', value: auditTime },
       { label: '到账时间', value: arrivalTime },
-      { label: '到账说明', value: '提现申请提交后进入审核流程，非即时到账' },
       { label: '客服协助', value: '如用户无法成功即时提现，请联系在线客服处理' },
     );
     return list;
-  });
-
-  const withdrawThresholdTip = computed(() => {
-    const minYuan = currentMinYuan.value;
-    return `提现门槛：账户可提现金额满${minYuan}元后方可申请提现。`;
   });
 
   const withdrawArrivalTip = computed(() => {
@@ -380,17 +431,43 @@
     return `到账说明：提现申请提交后需平台审核，非即时到账，通常${arrivalTime}`;
   });
 
+  // 声明弹窗中需前置强调的条款
+  const withdrawStatementHighlights = computed(() => {
+    const auditTime = state.withdrawAuditTime || '提交后1-3个工作日完成审核';
+    const arrivalTime = state.withdrawArrivalTime || '审核通过后1-3个工作日到账';
+    return [
+      withdrawThresholdState.value.highlight,
+      '平台不支持即时提现或即时到账，提现申请提交后需经平台审核',
+      `审核时效：${auditTime}`,
+      `到账时效：${arrivalTime}`,
+      '如用户无法成功即时提现，请联系在线客服协助处理',
+    ].filter(Boolean);
+  });
+
+  // 提交前的阻断原因（为空表示可提交）
+  const withdrawBlockReason = computed(() => {
+    if (!withdrawThresholdState.value.reached) {
+      return '可提现余额未达提现门槛，暂不可申请提现';
+    }
+    if (state.preCheckLoaded && !state.preCheckPassed) {
+      return state.preCheckTip || '当前不可申请提现';
+    }
+    if (!state.isAgree) {
+      return '请先阅读并勾选同意《提现相关声明》';
+    }
+    return '';
+  });
+
+  const canSubmitWithdraw = computed(() => !withdrawBlockReason.value);
+
   const withdrawStatementLines = computed(() => {
     const base = withdrawRuleItems.value.map((it) => `${it.label}：${it.value}`);
     const frozenDays = Number(state.frozenDays || 0) || 14;
     const extra = [
       '可提现额度为已结算且非冻结的收益金额，具体以页面展示为准',
-      withdrawThresholdTip.value,
-      '提现申请提交后需先审核，平台不支持即时提现或即时到账',
       frozenDays > 0
         ? `佣金收益存在${frozenDays}天售后冻结期，冻结期结束后自动解冻`
         : '佣金收益无售后冻结期',
-      '如用户无法成功即时提现，请联系在线客服协助处理',
       '已申请提现的金额会从账户余额中扣除，并被冻结',
       '提现失败后，冻结金额会再次计入账户余额中，可重新申请提现',
       '实际审核与到账时间可能受节假日、渠道处理进度影响，请以最终到账为准',
@@ -1166,6 +1243,20 @@
     line-height: 36rpx;
   }
 
+  .withdraw-audit-tip-text.withdraw-threshold-warning {
+    color: rgba(245, 63, 63, 1);
+    font-weight: 500;
+  }
+
+  .withdraw-block-tip {
+    display: block;
+    margin-bottom: 12rpx;
+    color: rgba(245, 63, 63, 1);
+    font-size: 24rpx;
+    line-height: 34rpx;
+    text-align: center;
+  }
+
   .withdraw-audit-tip-text + .withdraw-audit-tip-text {
     margin-top: 6rpx;
   }
@@ -1347,6 +1438,11 @@
     margin-top: 0;
   }
 
+  .statement-highlight {
+    color: rgba(0, 0, 0, 0.9);
+    font-weight: 600;
+  }
+
   .statement-footer {
     width: 100%;
     padding: 24rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
@@ -1363,6 +1459,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .apply-btn.apply-btn-disabled {
+    background-color: rgba(157, 156, 150, 1);
+    border-color: rgba(157, 156, 150, 1);
+    opacity: 0.6;
   }
 
   .apply-btn-text {

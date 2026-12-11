@@ -171,7 +171,7 @@
     const isLogin = user.isLogin;
     const userInfo = user.userInfo;
     // 判断是否为VIP：已登录 且 levelName存在 且 不等于'普通会员'
-    const isVip = false;
+    const isVip = !isLogin || (userInfo && userInfo.levelName && userInfo.levelName === '普通会员');
 
     // 根据你的需求，默认是 -139rpx，VIP 是 -169rpx (即 -139 - 30)
     const value = isVip ? '-100rpx' : '-139rpx';
