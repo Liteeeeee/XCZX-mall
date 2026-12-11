@@ -182,7 +182,7 @@
             <button
               class="ss-reset-button apply-btn"
               :class="{ 'apply-btn-disabled': !canSubmitWithdraw }"
-              :disabled="!canSubmitWithdraw || state.submitting"
+              :disabled="state.submitting"
               @tap="onConfirm"
             >
               <text class="apply-btn-text">申请提现</text>
@@ -447,7 +447,8 @@
   // 提交前的阻断原因（为空表示可提交）
   const withdrawBlockReason = computed(() => {
     if (!withdrawThresholdState.value.reached) {
-      return '可提现余额未达提现门槛，暂不可申请提现';
+      const minYuan = currentMinYuan.value;
+      return `当前可提现余额未满${minYuan}元提现门槛，暂不可申请。余额可继续累积。`;
     }
     if (state.preCheckLoaded && !state.preCheckPassed) {
       return state.preCheckTip || '当前不可申请提现';
@@ -950,6 +951,12 @@
 
   // 提交提现
   const onConfirm = async () => {
+    if (!canSubmitWithdraw.value) {
+      if (withdrawBlockReason.value) {
+        sheep.$helper.toast(withdrawBlockReason.value);
+      }
+      return;
+    }
     if (!state.realNameConfirmed) {
       state.showRealNameForm = true;
       sheep.$helper.toast('请先填写真实姓名');

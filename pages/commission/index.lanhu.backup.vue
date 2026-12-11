@@ -309,13 +309,9 @@
       { label: '可提现额度', value: `${balanceYuan}元` },
       {
         label: '提现门槛',
-        value: `账户可提现金额满${actualMin}元后方可申请提现。`,
+        value: `账户可提现金额满${actualMin}元后方可申请提现。设置最低提现门槛是为了覆盖微信支付通道的基础转账成本，保障服务可持续运营。未达门槛的余额将保留在您的账户中，可继续累积或用于消费抵扣。`,
       },
       { label: '每日次数', value: `${daily}次` },
-      {
-        label: '单笔额度',
-        value: `最低${actualMin}元${maxLimit > 0 ? `，最高${maxLimit}元` : ''}`,
-      },
       { label: '提现时间', value: timeRange },
       { label: '审核时间', value: auditTime },
       { label: '到账时间', value: arrivalTime },
@@ -328,7 +324,7 @@
   const withdrawThresholdTip = computed(() => {
     const minLimit = Number(state.minPrice || 0) || 0;
     const actualMin = minLimit > 0 ? minLimit : 200;
-    return `提现门槛：账户可提现金额满${actualMin}元后方可申请提现。`;
+    return `提现门槛：账户可提现金额满${actualMin}元后方可申请提现。设置最低提现门槛是为了覆盖微信支付通道的基础转账成本，保障服务可持续运营。未达门槛的余额将保留在您的账户中，可继续累积或用于消费抵扣。`;
   });
 
   const withdrawMinLimit = computed(() => {
