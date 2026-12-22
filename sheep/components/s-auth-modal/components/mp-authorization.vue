@@ -26,10 +26,14 @@
           @chooseavatar="onChooseAvatar"
         >
           <image
+            v-if="state.model.avatar"
             class="avatar-img"
             :src="sheep.$url.avatar(state.model.avatar)"
             mode="aspectFill"
           />
+          <view v-else class="avatar-img avatar-img-empty">
+            <text class="cicon-camera-add" />
+          </view>
           <text class="cicon-forward" />
         </button>
       </uni-forms-item>
@@ -49,7 +53,7 @@
 </template>
 
 <script setup>
-  import { computed, ref, reactive } from 'vue';
+  import { ref, reactive } from 'vue';
   import sheep from '@/sheep';
   import { closeAuthModal } from '@/sheep/hooks/useModal';
   import FileApi from '@/sheep/api/infra/file';
@@ -62,15 +66,13 @@
     },
   });
 
-  const userInfo = computed(() => sheep.$store('user').userInfo);
-
   const accountLoginRef = ref(null);
 
-  // 数据
+  // 数据（默认留空，需用户主动授权微信头像与昵称）
   const state = reactive({
     model: {
-      nickname: userInfo.value.nickname,
-      avatar: userInfo.value.avatar,
+      nickname: '',
+      avatar: '',
     },
     rules: {},
     disabledStyle: {
@@ -139,6 +141,14 @@
     width: 72rpx;
     height: 72rpx;
     border-radius: 36rpx;
+  }
+  .avatar-img-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f6f7;
+    color: #c0c4cc;
+    font-size: 36rpx;
   }
   .cicon-forward {
     font-size: 30rpx;
