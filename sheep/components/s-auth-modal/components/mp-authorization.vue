@@ -6,7 +6,7 @@
       <view class="ss-flex ss-m-b-20">
         <view class="head-title ss-m-r-40 head-title-animation">授权信息</view>
       </view>
-      <view class="head-subtitle">完善您的头像、昵称、手机号</view>
+      <view class="head-subtitle">为了更好的用户体验，请授权获取您的头像与昵称</view>
     </view>
 
     <!-- 表单项 -->
@@ -29,7 +29,6 @@
             class="avatar-img"
             :src="sheep.$url.avatar(state.model.avatar)"
             mode="aspectFill"
-            @tap="sheep.$router.go('/pages/user/info')"
           />
           <text class="cicon-forward" />
         </button>

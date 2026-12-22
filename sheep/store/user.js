@@ -138,8 +138,23 @@ const user = defineStore({
       // 登录后设置全局分享参数
       $share.getShareInfo();
 
+      // 初次登录引导：使用微信头像与昵称完善资料（仅微信小程序，且仅引导一次）
+      let profileGuided = false;
+      // #ifdef MP-WEIXIN
+      if (!this.userInfo.avatar || !this.userInfo.nickname) {
+        const guideKey = `profile-guide-shown-${
+          this.userInfo.id || this.userInfo.mobile || 'default'
+        }`;
+        if (!uni.getStorageSync(guideKey)) {
+          uni.setStorageSync(guideKey, 1);
+          showAuthModal('mpAuthorization');
+          profileGuided = true;
+        }
+      }
+      // #endif
+
       // 提醒绑定手机号
-      if (app().platform.bind_mobile && !this.userInfo.mobile) {
+      if (!profileGuided && app().platform.bind_mobile && !this.userInfo.mobile) {
         showAuthModal('changeMobile');
       }
 
