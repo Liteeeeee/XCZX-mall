@@ -204,11 +204,12 @@
     "usingComponents": {},
     "permission": {
       "scope.userLocation": {
-        "desc": "部分手机系统需要定位权限才能扫描附近的蓝牙设备"
+        "desc": "用于选择并填写您的收货地址"
       }
     },
     "requiredPrivateInfos": [
-      "chooseAddress"
+      "chooseAddress",
+      "chooseLocation"
     ]
   },
   "mp-alipay": {

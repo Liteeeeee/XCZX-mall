@@ -70,6 +70,11 @@
             </template>
           </uni-easyinput>
         </uni-forms-item>
+        <view class="map-pick-row ss-flex ss-col-center" @tap="onChooseLocation">
+          <text class="cicon-location-on map-pick-icon" />
+          <text class="map-pick-text">使用地图选点，自动填写省市区与详细地址</text>
+          <text class="cicon-forward map-pick-arrow" />
+        </view>
         <uni-forms-item
           name="detailAddress"
           label="详细地址"
@@ -195,6 +200,70 @@
     }
   };
 
+  // 地图选点：自动填写省市区与详细地址
+  const onChooseLocation = () => {
+    // #ifdef MP-WEIXIN
+    uni.chooseLocation({
+      success: (res) => {
+        // res = { name, address, latitude, longitude }
+        state.model.detailAddress = [res.name, res.address].filter(Boolean).join(' ');
+        fillAreaFromAddress(res.address);
+      },
+      fail: (error) => {
+        console.log('chooseLocation fail: ', error);
+      },
+    });
+    // #endif
+    // #ifndef MP-WEIXIN
+    sheep.$helper.toast('请在微信小程序中使用地图选点');
+    // #endif
+  };
+
+  // 根据地图返回的地址文本，匹配本地省市区树，回填 areaName / areaId
+  const fillAreaFromAddress = (address) => {
+    const areaData = uni.getStorageSync('areaData') || [];
+    if (!address || !areaData.length) {
+      return;
+    }
+    // 名称归一化：去掉行政级别后缀，提升匹配命中率
+    const normalize = (name) => (name || '').replace(/[省市区县旗盟州]/g, '');
+    const hit = (name) => {
+      if (!name) {
+        return false;
+      }
+      if (address.includes(name)) {
+        return true;
+      }
+      const short = normalize(name);
+      return short.length >= 2 && address.includes(short);
+    };
+
+    const province = areaData.find((item) => hit(item.name));
+    if (!province) {
+      return;
+    }
+    let city = (province.children || []).find((item) => hit(item.name));
+    let district;
+    if (city) {
+      district = (city.children || []).find((item) => hit(item.name));
+    } else {
+      // 直辖市等：市级未命中时，在省内所有市里查找区
+      for (const item of province.children || []) {
+        const target = (item.children || []).find((child) => hit(child.name));
+        if (target) {
+          city = item;
+          district = target;
+          break;
+        }
+      }
+    }
+
+    state.model.areaName = [province.name, city && city.name, district && district.name]
+      .filter(Boolean)
+      .join(' ');
+    state.model.areaId = (district || city || province).id;
+  };
+
   // 保存收货地址
   const onSave = async () => {
     // 参数校验
@@ -309,6 +378,28 @@
     margin: 20rpx 30rpx;
     border-radius: 16rpx;
     padding: 0 30rpx;
+  }
+
+  .map-pick-row {
+    padding: 30rpx 0;
+    border-bottom: 2rpx solid #f5f5f5;
+
+    .map-pick-icon {
+      font-size: 34rpx;
+      color: #1e3f1c;
+      margin-right: 12rpx;
+    }
+
+    .map-pick-text {
+      flex: 1;
+      font-size: 28rpx;
+      color: #1e3f1c;
+    }
+
+    .map-pick-arrow {
+      font-size: 26rpx;
+      color: #bbbbbb;
+    }
   }
 
   .mobile-input-wrap {
