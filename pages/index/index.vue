@@ -14,8 +14,13 @@
           <s-block-item :type="item.id" :data="item.property" :styles="item.property.style" />
         </s-block>
       </view>
-      <view v-if="showHomeStickyPanel" class="home-sticky-panel">
+      <view
+        v-if="showHomeStickyPanel"
+        class="home-sticky-panel"
+        :class="{ 'no-member-entry': !SHOW_MEMBER_ENTRY }"
+      >
         <view
+          v-if="SHOW_MEMBER_ENTRY"
           class="home-sticky-top"
           :style="{ backgroundImage: `url(${stickyLongBgUrl})` }"
         >
@@ -84,6 +89,7 @@
   import { onLoad, onReady, onShow } from '@dcloudio/uni-app';
   import sheep from '@/sheep';
   import $share from '@/sheep/platform/share';
+  import { SHOW_MEMBER_ENTRY } from '@/sheep/helper/const';
   // 隐藏原生tabBar
   uni.hideTabBar({
     fail: () => {},
@@ -505,6 +511,11 @@
     z-index: 15;
     display: flex;
     flex-direction: column;
+
+    // 隐藏会员入口时，去掉顶部会员横条的高度
+    &.no-member-entry {
+      height: 178rpx;
+    }
   }
 
   .home-sticky-top {

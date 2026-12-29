@@ -31,6 +31,14 @@ export const getTerminal = () => {
   }
 };
 
+// ========== 会员入口开关 ==========
+
+/**
+ * 会员相关入口统一开关
+ * 需要隐藏全站会员入口时置为 false
+ */
+export const SHOW_MEMBER_ENTRY = false;
+
 // ========== MALL - 营销模块 ==========
 
 import dayjs from 'dayjs';

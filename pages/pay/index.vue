@@ -118,6 +118,7 @@
   import PayOrderApi from '@/sheep/api/pay/order';
   import PayChannelApi from '@/sheep/api/pay/channel';
   import { getPayMethods, goPayResult } from '@/sheep/platform/pay';
+  import { SHOW_MEMBER_ENTRY } from '@/sheep/helper/const';
 
   const userWallet = computed(() => sheep.$store('user').userWallet);
   const allowPayMethodValues = computed(() =>
@@ -333,7 +334,7 @@
     if (pages.length > 1) {
       sheep.$router.back();
     } else {
-      if (state.orderType === 'vip_upgrade') {
+      if (SHOW_MEMBER_ENTRY && state.orderType === 'vip_upgrade') {
         sheep.$router.go('/pages/index/member');
       } else {
         sheep.$router.go('/pages/index/index');

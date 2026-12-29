@@ -56,7 +56,7 @@
         <!-- 价格+标题 -->
         <view class="title-card detail-card ss-p-y-30 ss-p-x-20">
           <view
-            v-if="!isVipOpened"
+            v-if="SHOW_MEMBER_ENTRY && !isVipOpened"
             class="vip-card ss-flex ss-row-between ss-col-center ss-m-b-20 ss-p-x-20"
             :style="{
               backgroundImage: 'url(' + sheep.$url.static('/static/vipBg.png') + ')',
@@ -309,7 +309,7 @@
 
   import OrderApi from '@/sheep/api/trade/order';
   import TradeConfigApi from '@/sheep/api/trade/config';
-  import { SharePageEnum } from '@/sheep/helper/const';
+  import { SharePageEnum, SHOW_MEMBER_ENTRY } from '@/sheep/helper/const';
   import { showShareModal } from '@/sheep/hooks/useModal';
 
   const isLogin = computed(() => sheep.$store('user').isLogin);

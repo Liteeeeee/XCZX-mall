@@ -115,6 +115,7 @@
   import { computed } from 'vue';
   import { onShow, onPageScroll, onPullDownRefresh } from '@dcloudio/uni-app';
   import sheep from '@/sheep';
+  import { SHOW_MEMBER_ENTRY } from '@/sheep/helper/const';
 
   // 隐藏原生tabBar
   uni.hideTabBar({
@@ -154,7 +155,7 @@
         ...item,
         property: {
           ...prop,
-          items: [MEMBER_ENTRY, ...rest],
+          items: SHOW_MEMBER_ENTRY ? [MEMBER_ENTRY, ...rest] : rest,
         },
       };
     });

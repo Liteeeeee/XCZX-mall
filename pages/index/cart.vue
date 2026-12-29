@@ -88,7 +88,7 @@
       ]"
     >
       <!-- 会员卡片 -->
-      <view v-if=showVipCard class="ss-m-20 ss-w-100">
+      <view v-if="SHOW_MEMBER_ENTRY && showVipCard" class="ss-m-20 ss-w-100">
         <s-cart-vip-card />
       </view>
 
@@ -335,6 +335,7 @@
   import { computed, reactive, watch } from 'vue';
   import { fen2yuan } from '@/sheep/hooks/useGoods';
   import { isEmpty } from '@/sheep/helper/utils';
+  import { SHOW_MEMBER_ENTRY } from '@/sheep/helper/const';
   import OrderApi from '@/sheep/api/trade/order';
 
   // 隐藏原生tabBar
@@ -399,8 +400,22 @@
 
   const showRecommend = computed(() => Number(state.list.length || 0) <= 2);
 
+  // 推荐位最多展示 4 条
+  const RECOMMEND_LIMIT = 4;
+
+  // Fisher-Yates 洗牌
+  function shuffleList(list) {
+    const arr = Array.isArray(list) ? [...list] : [];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
   async function loadRecommend() {
     if (state.recommend.loaded) return;
+    // 一次性获取，随机展示其中 4 条，不再支持下拉加载更多
     const { code, data } = await AppProductApi.getRecommendPage({
       pageNo: state.recommend.pageNo,
       pageSize: state.recommend.pageSize,
@@ -411,7 +426,7 @@
       : Array.isArray(data?.records)
       ? data.records
       : [];
-    state.recommend.list = list;
+    state.recommend.list = shuffleList(list).slice(0, RECOMMEND_LIMIT);
     state.recommend.total = Number(data?.total ?? data?.totalCount ?? 0);
     state.recommend.loaded = true;
   }
@@ -465,7 +480,7 @@
     isAllSelected: computed(() => cart.isAllSelected),
     recommend: {
       pageNo: 1,
-      pageSize: 4,
+      pageSize: 200,
       list: [],
       total: 0,
       loaded: false,

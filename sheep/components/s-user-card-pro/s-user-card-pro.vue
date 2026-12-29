@@ -49,7 +49,7 @@
       <!-- 登录按钮/会员等级图标 -->
       <view class="right-action">
         <view
-          v-if="isLogin && memberIcon"
+          v-if="SHOW_MEMBER_ENTRY && isLogin && memberIcon"
           class="member-icon-box"
           @tap="sheep.$router.go('/pages/index/member')"
         >
@@ -81,7 +81,7 @@
     </view>
 
     <!-- VIP 会员卡片 -->
-    <view v-if="isLogin && showVipCard" class="ss-p-b-30">
+    <view v-if="SHOW_MEMBER_ENTRY && isLogin && showVipCard" class="ss-p-b-30">
       <s-vip-card />
     </view>
 
@@ -121,6 +121,7 @@
   import { fen2yuan } from '@/sheep/hooks/useGoods';
   import { showAuthModal } from '@/sheep/hooks/useModal';
   import SocialApi from '@/sheep/api/member/social';
+  import { SHOW_MEMBER_ENTRY } from '@/sheep/helper/const';
 
   const statusBarHeight = sheep.$platform.device.statusBarHeight;
   const navBarHeight = sheep.$platform.navbar - statusBarHeight;
