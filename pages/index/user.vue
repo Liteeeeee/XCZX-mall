@@ -143,6 +143,12 @@
     url: '/pages/index/member',
     icon: '/mp/static/myPageIcon/我的会员.png',
   };
+  // 我的服务内的固定入口：意见反馈
+  const FEEDBACK_ENTRY = {
+    name: '意见反馈',
+    url: '/pages/user/feedback/create',
+    icon: '/mp/static/myPageIcon/意见反馈@2x.png',
+  };
   const userInfoList = computed(() => {
     const list = renderList.value.filter((item) => item.id === 'UserInfo');
     return list.map((item) => {
@@ -150,12 +156,16 @@
       if (prop?.title !== '我的服务') return item;
       const items = Array.isArray(prop.items) ? prop.items : [];
       // 商家已在外部单独渲染，会员入口由本页固定置顶
-      const rest = items.filter((v) => v?.name !== '商家' && v?.name !== '我的会员');
+      const rest = items.filter(
+        (v) => v?.name !== '商家' && v?.name !== '我的会员' && v?.name !== '意见反馈',
+      );
+      const merged = SHOW_MEMBER_ENTRY ? [MEMBER_ENTRY, ...rest] : [...rest];
+      merged.push(FEEDBACK_ENTRY);
       return {
         ...item,
         property: {
           ...prop,
-          items: SHOW_MEMBER_ENTRY ? [MEMBER_ENTRY, ...rest] : rest,
+          items: merged,
         },
       };
     });

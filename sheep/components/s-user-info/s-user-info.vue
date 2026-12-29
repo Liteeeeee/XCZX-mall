@@ -115,6 +115,10 @@
       sheep.$router.go('/pages/user/info');
       return;
     }
+    if (item.name === '意见反馈') {
+      sheep.$router.go('/pages/user/feedback/create');
+      return;
+    }
     if (item.name === '地址管理') {
       sheep.$router.go('/pages/user/address/list');
       return;

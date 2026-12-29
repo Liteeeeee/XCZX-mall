@@ -456,6 +456,44 @@
 						"auth": true,
 						"title": "开通结果"
 					}
+				},
+				{
+					"path": "feedback/create",
+					"style": {
+						"navigationBarTitleText": "意见反馈",
+						"backgroundColor": "#F3F6F0"
+					},
+					"meta": {
+						"auth": true,
+						"sync": true,
+						"title": "意见反馈",
+						"group": "用户中心"
+					}
+				},
+				{
+					"path": "feedback/list",
+					"style": {
+						"navigationBarTitleText": "历史记录",
+						"backgroundColor": "#F3F6F0"
+					},
+					"meta": {
+						"auth": true,
+						"sync": true,
+						"title": "历史记录",
+						"group": "用户中心"
+					}
+				},
+				{
+					"path": "feedback/detail",
+					"style": {
+						"navigationBarTitleText": "反馈详情",
+						"backgroundColor": "#F3F6F0"
+					},
+					"meta": {
+						"auth": true,
+						"title": "反馈详情",
+						"group": "用户中心"
+					}
 				}
 			]
 		},
