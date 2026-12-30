@@ -102,6 +102,9 @@
             >《提现相关声明》</text
           >
         </view>
+        <view class="sign-verify-btn flex-row align-center justify-center" @tap="onGoSignVerify">
+          <text class="sign-verify-btn-text">签约认证</text>
+        </view>
       </view>
 
       <view class="withdraw-rule-card flex-col">
@@ -184,6 +187,11 @@
     >
       <view class="statement-modal flex-col">
         <text class="statement-title">提现相关声明</text>
+        <view class="statement-warning">
+          <text class="statement-warning-text"
+            >请确保该账号已完成签约认证，否则佣金无法正常到账</text
+          >
+        </view>
         <scroll-view class="statement-content" scroll-y>
           <view class="statement-text">
             <view class="statement-subtitle">收益说明</view>
@@ -201,7 +209,7 @@
           </view>
         </scroll-view>
         <view class="statement-footer flex-col">
-          <button class="ss-reset-button statement-btn" @tap="state.showWithdrawStatement = false">
+          <button class="ss-reset-button statement-btn" @tap="onAgreeStatement">
             <text class="statement-btn-text">我已知晓</text>
           </button>
         </view>
@@ -650,12 +658,22 @@
   }
 
   function onWithdrawNow() {
+    // 先展示《提现相关声明》，其中含签约认证的红色提醒
+    state.showWithdrawStatement = true;
+  }
+
+  // 声明弹窗中点击「我已知晓」后继续提现流程
+  function onAgreeStatement() {
+    state.showWithdrawStatement = false;
     if (!canApplyWithdraw.value) {
       sheep.$helper.toast(`当前可提现额度不足${withdrawMinLimit.value}元，暂不可申请提现`);
-      state.showWithdrawStatement = true;
       return;
     }
     sheep.$router.go('/pages/commission/withdraw');
+  }
+
+  function onGoSignVerify() {
+    sheep.$router.go('/pages/commission/sign-verify');
   }
 
   function onGoWithdrawLog() {
@@ -1254,6 +1272,37 @@
   .withdraw-agreement-link {
     margin-left: 8rpx;
     color: rgba(30, 63, 28, 1);
+  }
+
+  .sign-verify-btn {
+    margin-top: 24rpx;
+    height: 72rpx;
+    border-radius: 20rpx;
+    border: 2rpx solid rgba(30, 63, 28, 1);
+    background-color: rgba(255, 255, 250, 1);
+  }
+
+  .sign-verify-btn-text {
+    color: rgba(30, 63, 28, 1);
+    font-size: 28rpx;
+    font-family: PingFangSC-Medium;
+    font-weight: 500;
+  }
+
+  .statement-warning {
+    margin: 0 32rpx 24rpx;
+    padding: 16rpx 24rpx;
+    background-color: rgba(255, 241, 240, 1);
+    border: 2rpx solid rgba(255, 204, 199, 1);
+    border-radius: 12rpx;
+  }
+
+  .statement-warning-text {
+    color: rgba(211, 47, 47, 1);
+    font-size: 26rpx;
+    font-weight: bold;
+    line-height: 38rpx;
+    text-align: center;
   }
 
   .statement-modal {

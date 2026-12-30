@@ -536,6 +536,17 @@
 					}
 				},
 				{
+					"path": "sign-verify",
+					"style": {
+						"navigationBarTitleText": "签约认证"
+					},
+					"meta": {
+						"auth": true,
+						"title": "签约认证",
+						"group": "分销中心"
+					}
+				},
+				{
 					"path": "fans",
 					"style": {
 						"navigationBarTitleText": "智能管家助手"

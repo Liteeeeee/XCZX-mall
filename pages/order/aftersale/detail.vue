@@ -188,10 +188,10 @@
           <view class="delivery-address-card">
             <view class="delivery-address-main">
               <view class="delivery-address-text">{{
-                state.config.afterSaleReturnAddress || '朝阳区东城路15号西城科学园'
+                state.config.afterSaleReturnAddress || '天津是北辰区普济河东道1号院内（仙草甄选直播基地）'
               }}</view>
               <view class="delivery-address-contact">{{
-                state.config.afterSaleReturnMobile || '苏小三 180****8888'
+                state.config.afterSaleReturnMobile || '张铭宇 13207672778'
               }}</view>
             </view>
             <view class="delivery-copy-btn" @tap="copyReturnAddress">复制地址信息</view>
