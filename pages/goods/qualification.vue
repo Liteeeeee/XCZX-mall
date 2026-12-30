@@ -49,6 +49,10 @@
     }
     const text = String(content || '').trim();
     if (!text) return '';
+    // 纯链接直接返回（文件名可能含空格、中文，不能走下方 [^\s] 正则）
+    if (/^https?:\/\//i.test(text) && !/[<>]/.test(text) && /\.pdf(\?|#|$)/i.test(text)) {
+      return text;
+    }
     if (
       (text.startsWith('{') && text.endsWith('}')) ||
       (text.startsWith('[') && text.endsWith(']'))
@@ -66,9 +70,9 @@
       } catch (e) {}
     }
     const match =
-      text.match(/https?:\/\/[^\s'"]+\.pdf(\?[^\s'"]*)?/i) ||
-      text.match(/\/\/[^\s'"]+\.pdf(\?[^\s'"]*)?/i);
-    if (match?.[0]) return match[0];
+      text.match(/https?:\/\/[^'"<>]*?\.pdf(?:\?[^'"<>]*)?/i) ||
+      text.match(/\/\/[^'"<>]*?\.pdf(?:\?[^'"<>]*)?/i);
+    if (match?.[0]) return match[0].trim();
     const hrefMatch = text.match(/href=['"]([^'"]+\.pdf(?:\?[^'"]*)?)['"]/i);
     if (hrefMatch?.[1]) return hrefMatch[1];
     const srcMatch = text.match(/src=['"]([^'"]+\.pdf(?:\?[^'"]*)?)['"]/i);
@@ -90,6 +94,7 @@
     return new Promise((resolve, reject) => {
       uni.openDocument({
         filePath,
+        fileType: 'pdf',
         showMenu: true,
         success: (res) => resolve(res),
         fail: (err) => reject(err),
@@ -103,7 +108,9 @@
     pdfLoading.value = true;
     try {
       const finalUrl = sheep.$url.cdn(url);
-      const res = await downloadFile(finalUrl);
+      // 文件名可能含空格/中文，需编码后再下载
+      const downloadUrl = /[\s\u4e00-\u9fa5]/.test(finalUrl) ? encodeURI(finalUrl) : finalUrl;
+      const res = await downloadFile(downloadUrl);
       if (res?.statusCode !== 200 || !res?.tempFilePath) {
         throw new Error('download failed');
       }
