@@ -1700,12 +1700,7 @@
     state.stream.isLoadingAnchor = true;
     state.loadStatus = 'loading';
     try {
-      const viewportH = Number(menuScrollHeight.value || 800);
-      const perItemAvg =
-        Number(state.streamUnitDividerHeight || STREAM.EST_DIVIDER_HEIGHT) +
-        Number(state.streamUnitGoodsHeight || STREAM.EST_GOODS_HEIGHT);
-      const itemsForTwoScreens = Math.ceil((viewportH * 2) / perItemAvg);
-      const pageSize = Math.max(50, Math.min(STREAM.PAGE_N_MAX, itemsForTwoScreens * 3));
+      const pageSize = STREAM.PAGE_N_MAX;
       const res = await SpuApi.getSpuStream({
         categoryId: Number(targetCat.id),
         categoryIds,
@@ -1911,10 +1906,7 @@
     });
     try {
       const cursorId = state.stream.tailCursorId ?? undefined;
-      const viewportH = Number(menuScrollHeight.value || 800);
-      const perItemAvg = Number(state.streamUnitGoodsHeight || STREAM.EST_GOODS_HEIGHT);
-      const itemsForTwoScreens = Math.ceil((viewportH * 2) / perItemAvg);
-      const appendPageSize = Math.max(30, Math.min(STREAM.PAGE_N_MAX, itemsForTwoScreens * 2));
+      const appendPageSize = STREAM.PAGE_N_MAX;
       const res = await SpuApi.getSpuStream({
         cursorId,
         direction: 'down',
@@ -2023,10 +2015,7 @@
 
     try {
       const cursorId = state.stream.headCursorId ?? undefined;
-      const viewportH = Number(menuScrollHeight.value || 800);
-      const perItemAvg = Number(state.streamUnitGoodsHeight || STREAM.EST_GOODS_HEIGHT);
-      const itemsForTwoScreens = Math.ceil((viewportH * 2) / perItemAvg);
-      const prependPageSize = Math.max(30, Math.min(STREAM.PAGE_N_MAX, itemsForTwoScreens * 2));
+      const prependPageSize = STREAM.PAGE_N_MAX;
       const res = await SpuApi.getSpuStream({
         cursorId,
         direction: 'up',
